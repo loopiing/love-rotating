@@ -637,5 +637,42 @@
     </div> 
    </div> 
   </div> 
+
+  <!-- 🔊 MUSIC AUTO PLAY -->
+ <!-- 🔊 MUSIC AUTO PLAY -->
+<audio id="bg-music" autoplay loop muted>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const music = document.getElementById("bg-music");
+
+  function playMusic() {
+    music.muted = false;
+    music.play();
+
+    // fade in biar halus
+    music.volume = 0;
+    let vol = 0;
+    let fade = setInterval(() => {
+      if (vol < 1) {
+        vol += 0.05;
+        music.volume = vol;
+      } else {
+        clearInterval(fade);
+      }
+    }, 200);
+  }
+
+  window.addEventListener("load", () => {
+    music.play().then(() => {
+      playMusic();
+    }).catch(() => {
+      // fallback kalau autoplay diblok
+      document.body.addEventListener("click", playMusic, { once: true });
+    });
+  });
+</script>
+
 </body>
 </html>
